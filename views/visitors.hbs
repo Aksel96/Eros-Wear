@@ -1,9 +1,9 @@
 <section class="page-hero grain">
-    <div class="hero-bg-word" aria-hidden="true" data-parallax="-0.1">CREW</div>
+    <div class="hero-bg-word" aria-hidden="true" data-speed="0.7">CREW</div>
     <div class="wrap">
-        <span class="eyebrow" data-hero style="--h:0">Comunidad</span>
-        <h1 data-hero style="--h:1">Los <span class="outline">creadores</span></h1>
-        <p data-hero style="--h:2">Las personas detrás de cada look. Descubre quién está marcando tendencia en Eros Wear.</p>
+        <span class="eyebrow" data-intro>Comunidad</span>
+        <h1 data-intro>Los <span class="outline">creadores</span></h1>
+        <p data-intro>Las personas detrás de cada look. Descubre quién está marcando tendencia en Eros Wear.</p>
     </div>
 </section>
 
@@ -23,9 +23,9 @@
 
         <div class="mt-3">
             {{#if visitors}}
-                <div class="grid grid-creators" data-stagger>
+                <div class="grid grid-creators" data-stagger-group>
                     {{#each visitors}}
-                        <article class="creator-card {{#if (eq ../currentSort 'likes')}}{{#if @first}}top-1{{/if}}{{/if}}" data-reveal="up" style="--i:{{@index}}">
+                        <article class="creator-card {{#if (eq ../currentSort 'likes')}}{{#if @first}}top-1{{/if}}{{/if}}" data-stagger>
                             {{#if (eq ../currentSort 'likes')}}<span class="rank-num">{{pad (add @index 1)}}</span>{{/if}}
                             <span class="avatar avatar-lg">{{initial nickname}}</span>
                             <div>

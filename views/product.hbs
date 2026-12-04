@@ -5,14 +5,14 @@
         </nav>
 
         <div class="pdp-grid">
-            <div class="pdp-stage" id="pdpStage" data-tilt data-reveal="zoom">
+            <div class="pdp-stage" id="pdpStage" data-tilt>
                 <div class="stage-word" aria-hidden="true">{{garment.name}}</div>
-                <img src="{{garment.image_url}}" alt="{{garment.name}}" id="pdpImage">
+                <img src="{{garment.image_url}}" alt="{{garment.name}}" id="pdpImage" style="view-transition-name: g-{{garment.id}}">
                 <span class="shine"></span>
                 <span class="hint" id="pdpHint">Toca para hacer zoom</span>
             </div>
 
-            <div class="pdp-info" data-reveal="up" data-d="120">
+            <div class="pdp-info" data-intro-group>
                 <span class="eyebrow">{{categoryLabel garment.category}}</span>
                 <h1>{{garment.name}}</h1>
                 <div class="pdp-price">{{money garment.price}}<small>MXN · IVA incluido</small></div>
@@ -66,9 +66,9 @@
             <span class="eyebrow">En la comunidad</span>
             <h2 class="title">Así la <em>combinan</em></h2>
         </div>
-        <div class="grid grid-cards" data-stagger>
+        <div class="grid grid-cards" data-stagger-group>
             {{#each outfits}}
-                <article class="outfit-card podium-card" data-reveal="up" style="--i:{{@index}}">
+                <article class="outfit-card podium-card" data-stagger>
                     <div class="outfit-stage dark">
                         <div class="outfit-render" data-outfit-items="{{json items}}"><div class="outfit-loading">Cargando</div></div>
                     </div>
@@ -92,12 +92,12 @@
             <div><span class="eyebrow">Completa tu look</span><h2 class="title" style="font-size:clamp(1.8rem,5vw,3rem)">También te gustará</h2></div>
             <a href="/shop" class="btn btn-ghost btn-sm">Ver catálogo</a>
         </div>
-        <div class="grid grid-products" data-stagger>
+        <div class="grid grid-products" data-stagger-group>
             {{#each related}}
-                <div data-reveal="up" style="--i:{{@index}}">{{> productCard this}}</div>
+                <div data-stagger>{{> productCard this}}</div>
             {{/each}}
         </div>
     </div>
 </section>
 
-<script src="/js/product.js?v=4"></script>
+<script src="/js/product.js?v=5"></script>

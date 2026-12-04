@@ -53,7 +53,7 @@
                 <aside class="studio-panel catalog">
                     <h2>Tus prendas <span class="count">{{garments.length}}</span></h2>
                     {{#if garments}}
-                        <div class="studio-catalog" id="garment-catalog">
+                        <div class="studio-catalog" id="garment-catalog" data-lenis-prevent>
                             {{#each garments}}
                                 <div class="garment-tile" draggable="true" tabindex="0" role="button"
                                      data-id="{{id}}" data-name="{{name}}" data-src="{{image_url}}" data-price="{{price}}"
@@ -101,5 +101,5 @@
 </section>
 
 {{#if user}}
-    <script src="/js/outfit-builder.js?v=4"></script>
+    <script src="/js/outfit-builder.js?v=5"></script>
 {{/if}}

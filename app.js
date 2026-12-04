@@ -42,6 +42,11 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public'), {
     maxAge: isProd ? '7d' : 0
 }));
+// Librerías de animación servidas desde node_modules (versiones fijadas en package.json)
+const vendorOpts = { maxAge: isProd ? '30d' : 0, immutable: isProd };
+app.use('/vendor/lenis', express.static(path.join(__dirname, 'node_modules/lenis/dist'), vendorOpts));
+app.use('/vendor/gsap', express.static(path.join(__dirname, 'node_modules/gsap/dist'), vendorOpts));
+
 if (!process.env.SESSION_SECRET) {
     console.warn('SESSION_SECRET no está definido; usando un valor temporal. Defínelo en producción.');
 }

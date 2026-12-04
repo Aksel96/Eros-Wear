@@ -196,7 +196,10 @@
             const backdrop = document.getElementById('backdrop');
             backdrop.classList.add('is-open');
             backdrop.classList.toggle('account', el.id === 'accountMenu');
-            if (el.id !== 'accountMenu' || window.innerWidth < 900) document.body.classList.add('is-locked');
+            if (el.id !== 'accountMenu' || window.innerWidth < 900) {
+                document.body.classList.add('is-locked');
+                if (window.erosLenis) window.erosLenis.stop();
+            }
             window.dispatchEvent(new CustomEvent('eros:layer-open', { detail: el.id }));
         },
         close() {
@@ -205,6 +208,7 @@
             this.current.setAttribute('aria-hidden', 'true');
             document.getElementById('backdrop').classList.remove('is-open');
             document.body.classList.remove('is-locked');
+            if (window.erosLenis) window.erosLenis.start();
             this.current = null;
         }
     };
@@ -221,6 +225,8 @@
             const y = window.scrollY;
             const max = document.documentElement.scrollHeight - window.innerHeight;
             if (progress && max > 0) progress.style.transform = `scaleX(${Math.min(1, y / max)})`;
+            if (header) header.classList.toggle('is-scrolled', y > 24);
+            document.body.classList.toggle('show-wa', y > window.innerHeight * 0.6);
             // En móvil la cabecera se oculta al bajar y reaparece al subir
             const goingDown = y > lastY + 6;
             const goingUp = y < lastY - 6;
@@ -236,6 +242,17 @@
         window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
         onScroll();
 
+        // Indicador deslizante de la barra inferior
+        const tabbar = document.querySelector('.tabbar');
+        if (tabbar) {
+            const items = Array.from(tabbar.querySelectorAll('a, button'));
+            const active = items.findIndex(i => i.classList.contains('active'));
+            if (active >= 0) {
+                tabbar.style.setProperty('--tab', active);
+                tabbar.classList.add('has-active');
+            }
+        }
+
         const menu = document.getElementById('accountMenu');
         document.querySelectorAll('[data-toggle-account]').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -249,95 +266,6 @@
     }
 
     // ------------------------------------------------------------------
-    // Movimiento: aparición al hacer scroll, texto por palabras, parallax y contadores
-    // ------------------------------------------------------------------
-    function initMotion() {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // Texto que aparece palabra por palabra
-        document.querySelectorAll('[data-split]').forEach(el => {
-            let k = 0;
-            const wrap = node => {
-                node.childNodes.forEach(child => {
-                    if (child.nodeType === 3) {
-                        const frag = document.createDocumentFragment();
-                        child.textContent.split(/(\s+)/).forEach(part => {
-                            if (!part) return;
-                            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-                            const w = document.createElement('span');
-                            w.className = 'w';
-                            const inner = document.createElement('span');
-                            inner.textContent = part;
-                            inner.style.setProperty('--k', k++);
-                            w.appendChild(inner);
-                            frag.appendChild(w);
-                        });
-                        child.replaceWith(frag);
-                    } else if (child.nodeType === 1) {
-                        wrap(child);
-                    }
-                });
-            };
-            wrap(el);
-            el.querySelectorAll('.w > span').forEach(s => s.style.transitionDelay = `${Number(s.style.getPropertyValue('--k')) * 38}ms`);
-        });
-
-        // Contadores
-        const countUp = el => {
-            const target = Number(el.dataset.count);
-            if (!Number.isFinite(target) || reduce) return;
-            const start = performance.now();
-            const dur = 1400;
-            const tick = now => {
-                const t = Math.min(1, (now - start) / dur);
-                el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
-                if (t < 1) requestAnimationFrame(tick);
-            };
-            el.textContent = '0';
-            requestAnimationFrame(tick);
-        };
-
-        // Retardo y escalonado
-        document.querySelectorAll('[data-reveal][data-d]').forEach(el => el.style.setProperty('--d', `${el.dataset.d}ms`));
-
-        const targets = document.querySelectorAll('[data-reveal], [data-split]');
-        if ('IntersectionObserver' in window && !reduce) {
-            const io = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) return;
-                    entry.target.classList.add('in');
-                    entry.target.querySelectorAll('[data-count]').forEach(countUp);
-                    if (entry.target.matches('[data-count]')) countUp(entry.target);
-                    io.unobserve(entry.target);
-                });
-            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-            targets.forEach(el => io.observe(el));
-        } else {
-            targets.forEach(el => el.classList.add('in'));
-        }
-
-        // Parallax suave (solo elementos visibles)
-        const par = Array.from(document.querySelectorAll('[data-parallax]'));
-        if (par.length && !reduce) {
-            let ticking = false;
-            const update = () => {
-                ticking = false;
-                const vh = window.innerHeight;
-                par.forEach(el => {
-                    const r = el.getBoundingClientRect();
-                    if (r.bottom < -100 || r.top > vh + 100) return;
-                    const speed = Number(el.dataset.parallax) || 0;
-                    const offset = (r.top + r.height / 2 - vh / 2) * speed;
-                    el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-                });
-            };
-            window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-            window.addEventListener('resize', update);
-            update();
-        }
-    }
-
-    // ------------------------------------------------------------------
     // Inicialización
     // ------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', () => {
@@ -348,7 +276,6 @@
         });
 
         initChrome();
-        initMotion();
 
         // Inclinación 3D con brillo en tarjetas de producto (solo con ratón)
         if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

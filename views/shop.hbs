@@ -1,9 +1,9 @@
 <section class="page-hero grain">
-    <div class="hero-bg-word" aria-hidden="true" data-parallax="-0.1">SHOP</div>
+    <div class="hero-bg-word" aria-hidden="true" data-speed="0.7">SHOP</div>
     <div class="wrap">
-        <span class="eyebrow" data-hero style="--h:0">Catálogo oficial</span>
-        <h1 data-hero style="--h:1">La <span class="outline">colección</span></h1>
-        <p data-hero style="--h:2">Piezas que mezclan la sastrería clásica con la actitud de la calle. Elige talla, arma tu carrito y envíanos tu pedido por WhatsApp.</p>
+        <span class="eyebrow" data-intro>Catálogo oficial</span>
+        <h1 data-intro>La <span class="outline">colección</span></h1>
+        <p data-intro>Piezas que mezclan la sastrería clásica con la actitud de la calle. Elige talla, arma tu carrito y envíanos tu pedido por WhatsApp.</p>
     </div>
 </section>
 
@@ -45,9 +45,9 @@
         </p>
 
         {{#if garments}}
-            <div class="grid grid-products" data-stagger>
+            <div class="grid grid-products" data-stagger-group>
                 {{#each garments}}
-                    <div class="product-wrap" data-reveal="up" style="--i:{{@index}}">
+                    <div class="product-wrap" data-stagger>
                         {{> productCard this}}
                         {{#if ../user}}
                             <button type="button" class="fav-icon-btn {{#if is_favorite}}is-active{{/if}}" data-garment-id="{{id}}" data-is-favorite="{{is_favorite}}"
@@ -70,4 +70,4 @@
     </div>
 </section>
 
-<script src="/js/shop.js?v=4"></script>
+<script src="/js/shop.js?v=5"></script>
