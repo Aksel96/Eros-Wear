@@ -1,16 +1,15 @@
 <header class="site-header" id="siteNav">
     <div class="wrap">
         <a class="brand" href="/" aria-label="Eros Wear, inicio">
-            <span class="brand-mark">E</span>
-            Eros<small>Wear</small>
+            <span class="brand-word">Eros</span><span class="brand-serif">wear</span>
         </a>
 
         <nav class="nav-links" aria-label="Principal">
-            <a href="/" class="{{#if (eq currentPath '/')}}active{{/if}}">Inicio</a>
-            <a href="/shop" class="{{#if (startsWith currentPath '/shop')}}active{{/if}}">Catálogo</a>
-            <a href="/tester" class="{{#if (startsWith currentPath '/tester')}}active{{/if}}">Probador</a>
-            <a href="/gallery" class="{{#if (startsWith currentPath '/gallery')}}active{{/if}}">Galería</a>
-            <a href="/visitors" class="{{#if (startsWith currentPath '/visitors')}}active{{/if}}">Comunidad</a>
+            <a href="/" class="{{#if (eq currentPath '/')}}active{{/if}}" data-roll="Inicio"><span>Inicio</span></a>
+            <a href="/shop" class="{{#if (startsWith currentPath '/shop')}}active{{/if}}" data-roll="Catálogo"><span>Catálogo</span></a>
+            <a href="/tester" class="{{#if (startsWith currentPath '/tester')}}active{{/if}}" data-roll="Probador"><span>Probador</span></a>
+            <a href="/gallery" class="{{#if (startsWith currentPath '/gallery')}}active{{/if}}" data-roll="Galería"><span>Galería</span></a>
+            <a href="/visitors" class="{{#if (startsWith currentPath '/visitors')}}active{{/if}}" data-roll="Comunidad"><span>Comunidad</span></a>
         </nav>
 
         <div class="header-actions">
@@ -30,7 +29,7 @@
     <span class="scroll-progress" id="scrollProgress"></span>
 </header>
 
-<div class="account-menu" id="accountMenu" role="dialog" aria-label="Cuenta">
+<div class="account-menu" id="accountMenu" data-lenis-prevent role="dialog" aria-label="Cuenta">
     {{#if user}}
         <div class="who"><span class="avatar">{{initial user.nickname}}</span> {{user.nickname}}</div>
         <a href="/tester">{{{icon 'layers'}}} Mi probador</a>
@@ -42,6 +41,6 @@
         <div class="who">Únete a Eros Wear</div>
         <a href="/visitors">{{{icon 'user'}}} Comunidad</a>
         <a class="btn btn-block" href="/register" style="color:#fff;border-bottom:0;">Crear cuenta</a>
-        <a class="btn btn-light btn-block" href="/login" style="border-bottom:0;">Entrar</a>
+        <a class="btn btn-light btn-block" href="/login">Entrar</a>
     {{/if}}
 </div>

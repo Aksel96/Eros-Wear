@@ -6,6 +6,7 @@
     <title>{{#if title}}{{title}} · {{/if}}Eros Wear</title>
     <meta name="description" content="Eros Wear: elegancia audaz con corazón mexicano. Explora el catálogo, crea outfits en el probador y compártelos con la comunidad.">
     <meta name="theme-color" content="#0a0810">
+    <meta name="color-scheme" content="dark">
     <meta property="og:title" content="Eros Wear · Viste la audacia">
     <meta property="og:description" content="Elegancia atemporal y street wear con corazón mexicano.">
     <meta property="og:image" content="/img/garments/chaqueta-morada.png">
@@ -13,11 +14,11 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&family=Montserrat:wght@600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/app.css?v=4">
-    <script>document.documentElement.classList.add('js');</script>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css?v=5">
+    <script src="/js/vt.js?v=5"></script>
 </head>
-<body>
+<body data-path="{{currentPath}}">
 <a class="sr-only" href="#contenido">Saltar al contenido</a>
 
 {{> navbar}}
@@ -44,7 +45,16 @@
 {{> dialogs}}
 {{> cart}}
 
-<script src="/js/main.js?v=4"></script>
-<script src="/js/cart.js?v=4"></script>
+{{!-- Cortina de transición (respaldo sin View Transitions) y cursor de escritorio --}}
+<div class="curtain" aria-hidden="true"><span>Eros</span></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
+<script src="/vendor/gsap/gsap.min.js"></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/vendor/gsap/SplitText.min.js"></script>
+<script src="/vendor/lenis/lenis.min.js"></script>
+<script src="/js/main.js?v=5"></script>
+<script src="/js/motion.js?v=5"></script>
+<script src="/js/cart.js?v=5"></script>
 </body>
 </html>

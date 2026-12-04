@@ -16,6 +16,8 @@
     "express-handlebars": "^9.0.6",
     "express-mysql-session": "^3.0.3",
     "express-session": "^1.18.2",
+    "gsap": "3.15.1",
+    "lenis": "1.3.27",
     "mysql2": "^3.24.6"
   },
   "description": "Eros Wear: catálogo, probador de outfits y comunidad de estilo",
