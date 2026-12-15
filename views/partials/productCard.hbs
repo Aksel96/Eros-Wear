@@ -1,7 +1,7 @@
 <article class="product-card {{#unless (gt total_stock 0)}}is-out{{/unless}}">
     <span class="product-tag">{{categoryLabel category}}</span>
-    <a href="/product/{{id}}" class="product-media" data-tilt aria-label="Ver {{name}}">
-        <img src="{{image_url}}" alt="{{name}}" loading="lazy">
+    <a href="/product/{{id}}" class="product-media" data-tilt data-cursor="Ver" aria-label="Ver {{name}}">
+        <img src="{{image_url}}" alt="{{name}}" loading="lazy" data-vt="{{id}}">
         <span class="shine"></span>
         {{#unless (gt total_stock 0)}}<span class="stock-flag out">Agotado</span>{{else}}{{#if (lte total_stock 5)}}<span class="stock-flag">Últimas piezas</span>{{/if}}{{/unless}}
     </a>

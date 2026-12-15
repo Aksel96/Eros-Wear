@@ -196,7 +196,10 @@
             const backdrop = document.getElementById('backdrop');
             backdrop.classList.add('is-open');
             backdrop.classList.toggle('account', el.id === 'accountMenu');
-            if (el.id !== 'accountMenu' || window.innerWidth < 900) document.body.classList.add('is-locked');
+            if (el.id !== 'accountMenu' || window.innerWidth < 900) {
+                document.body.classList.add('is-locked');
+                if (window.erosLenis) window.erosLenis.stop();
+            }
             window.dispatchEvent(new CustomEvent('eros:layer-open', { detail: el.id }));
         },
         close() {
@@ -205,6 +208,7 @@
             this.current.setAttribute('aria-hidden', 'true');
             document.getElementById('backdrop').classList.remove('is-open');
             document.body.classList.remove('is-locked');
+            if (window.erosLenis) window.erosLenis.start();
             this.current = null;
         }
     };
@@ -221,6 +225,8 @@
             const y = window.scrollY;
             const max = document.documentElement.scrollHeight - window.innerHeight;
             if (progress && max > 0) progress.style.transform = `scaleX(${Math.min(1, y / max)})`;
+            if (header) header.classList.toggle('is-scrolled', y > 24);
+            document.body.classList.toggle('show-wa', y > window.innerHeight * 0.6);
             // En móvil la cabecera se oculta al bajar y reaparece al subir
             const goingDown = y > lastY + 6;
             const goingUp = y < lastY - 6;
@@ -254,7 +260,6 @@
     function initMotion() {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Texto que aparece palabra por palabra
         document.querySelectorAll('[data-split]').forEach(el => {
             let k = 0;
             const wrap = node => {
@@ -282,7 +287,6 @@
             el.querySelectorAll('.w > span').forEach(s => s.style.transitionDelay = `${Number(s.style.getPropertyValue('--k')) * 38}ms`);
         });
 
-        // Contadores
         const countUp = el => {
             const target = Number(el.dataset.count);
             if (!Number.isFinite(target) || reduce) return;
@@ -297,7 +301,6 @@
             requestAnimationFrame(tick);
         };
 
-        // Retardo y escalonado
         document.querySelectorAll('[data-reveal][data-d]').forEach(el => el.style.setProperty('--d', `${el.dataset.d}ms`));
 
         const targets = document.querySelectorAll('[data-reveal], [data-split]');
@@ -316,7 +319,6 @@
             targets.forEach(el => el.classList.add('in'));
         }
 
-        // Parallax suave (solo elementos visibles)
         const par = Array.from(document.querySelectorAll('[data-parallax]'));
         if (par.length && !reduce) {
             let ticking = false;

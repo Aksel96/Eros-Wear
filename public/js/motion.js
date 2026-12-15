@@ -26,6 +26,7 @@
     let lenis = null;
     if (window.Lenis) {
         lenis = new Lenis({ lerp: 0.1 });
+        window.erosLenis = lenis;
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add(t => lenis.raf(t * 1000));
         gsap.ticker.lagSmoothing(0);
