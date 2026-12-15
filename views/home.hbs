@@ -1,38 +1,27 @@
-{{!-- HERO --}}
-<section class="hero grain">
-    <div class="hero-bg-word" aria-hidden="true" data-parallax="-0.12">EROS</div>
+{{!-- PORTADA: recorte de la prenda delante del nombre gigante --}}
+<section class="hero" id="portada">
+    <div class="hero-bg-word" aria-hidden="true" data-hero-word>EROS</div>
     <div class="wrap">
-        <div>
-            <span class="eyebrow" data-hero style="--h:0">Catálogo 2026 · Hecho en México</span>
-            <h1 class="hero-title" data-hero style="--h:1">
-                Viste la
-                <span class="outline">audacia</span>
-                <span class="script">elegancia sin miedo</span>
-            </h1>
-            <p class="hero-copy" data-hero style="--h:2">
-                Fusionamos el corte clásico con el pulso del street wear. Explora el catálogo,
-                combina prendas en el probador y comparte tus looks con la comunidad.
-            </p>
+        <div class="hero-visual">
+            <img src="/img/garments/chaqueta-morada.png" alt="Chaqueta Amethyst Rebel de Eros Wear" class="hero-garment" data-hero-garment fetchpriority="high">
+        </div>
+        <a class="hero-stamp" href="/shop" aria-label="Ver el catálogo 2026" data-hero-stamp>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="stampCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+                <text><textPath href="#stampCircle">Catálogo nuevo · Hecho en México ·</textPath></text>
+                <text class="stamp-core" x="60" y="72">2026</text>
+            </svg>
+        </a>
+        <div class="hero-copy-block">
+            <span class="eyebrow" data-hero style="--h:0">Hecho en México</span>
+            <h1 class="hero-title" data-hero style="--h:1">Viste la audacia, sin miedo</h1>
+            <p class="hero-copy" data-hero style="--h:2">Corte clásico con pulso de street wear. Elige tu prenda, arma tu outfit en el probador y pide por WhatsApp.</p>
             <div class="hero-actions" data-hero style="--h:3">
-                <a href="/shop" class="btn">Explorar catálogo {{{icon 'arrow'}}}</a>
+                <a href="/shop" class="btn">Ver el catálogo {{{icon 'arrow'}}}</a>
                 <a href="/tester" class="btn btn-light">Crear un outfit</a>
             </div>
         </div>
-
-        <div class="hero-visual" data-hero style="--h:2" data-parallax="0.08">
-            <div class="hero-ring"></div>
-            <svg class="hero-stamp" viewBox="0 0 120 120" aria-hidden="true">
-                <defs><path id="stampCircle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-                <text><textPath href="#stampCircle">Eros Wear ✦ Atrevimiento ✦ Elegancia ✦</textPath></text>
-            </svg>
-            <img src="/img/garments/chaqueta-morada.png" alt="Chaqueta Amethyst Rebel de Eros Wear" class="hero-garment" fetchpriority="high">
-            {{#if stats}}
-                <div class="hero-badge b1"><strong>{{stats.garments}}</strong>prendas en catálogo</div>
-                <div class="hero-badge b2"><strong>{{stats.outfits}}</strong>outfits creados</div>
-            {{/if}}
-        </div>
     </div>
-    <div class="hero-scroll">Desliza</div>
 </section>
 
 {{> marquee}}
@@ -48,7 +37,7 @@
     <div class="wrap">
         <div class="section-head">
             <div data-reveal="up">
-                <span class="eyebrow">#TrendingTopic</span>
+                <span class="eyebrow">Lo más visto</span>
                 <h2 class="title">En <em>tendencia</em><br>esta semana</h2>
             </div>
             <a href="/shop" class="btn btn-ghost btn-sm" data-reveal="up">Ver todo el catálogo {{{icon 'arrow'}}}</a>
@@ -58,8 +47,7 @@
             <div class="rail" data-stagger>
                 {{#each trending}}
                     <a href="/product/{{id}}" class="trend-card" data-reveal="up" style="--i:{{@index}}">
-                        <div class="trend-word" aria-hidden="true">{{name}} {{name}} {{name}} {{name}}</div>
-                        <img src="{{image_url}}" alt="{{name}}" loading="lazy">
+                                                <img src="{{image_url}}" alt="{{name}}" loading="lazy">
                         <div class="trend-info">
                             <div>
                                 <small>{{categoryLabel category}}</small>
@@ -81,40 +69,38 @@
     </div>
 </section>
 
-{{!-- MANIFIESTO --}}
-<section class="section light" id="nosotros">
-    <div class="wrap split">
-        <div data-reveal="mask">
-            <div class="about-visual">
-                <img src="/img/garments/Peach Sunrise.png" alt="Chaqueta Peach Sunrise" loading="lazy" data-parallax="0.06">
-                <div class="about-caption">
-                    <div>
-                        <small>Última colección</small>
-                        <strong>Peach Sunrise</strong>
-                    </div>
-                    <a href="/shop" class="btn btn-rose btn-sm">Ver</a>
-                </div>
-            </div>
+{{!-- MANIFIESTO: tres paneles que se apilan al bajar --}}
+<section class="stack" id="nosotros" aria-label="Sobre Eros Wear">
+    <article class="panel panel--amethyst" data-panel>
+        <p class="panel__grito" aria-hidden="true">Eros</p>
+        <div class="panel__foto"><img src="/img/garments/Peach Sunrise.png" alt="Chaqueta Peach Sunrise" loading="lazy"></div>
+        <div class="panel__info">
+            <span class="panel__num">01</span>
+            <h3>Mitología y street wear</h3>
+            <p>Inspirados en Eros, símbolo del deseo y la atracción, mezclamos cortes clásicos con siluetas de hoy. Cada pieza es una declaración.</p>
+            <a href="/shop" class="btn btn-sm">Ver la colección</a>
         </div>
-        <div>
-            <span class="eyebrow" data-reveal="up">Sobre nosotros</span>
-            <p class="manifesto" data-split>Inspirados en <span>Eros</span>, símbolo del deseo y la atracción, creamos prendas para quienes no temen <span class="rose">destacar</span>.</p>
-            <ul class="value-list" data-stagger>
-                <li data-reveal="up" style="--i:0">
-                    <span class="num">01</span>
-                    <div><h4>Mitología y street wear</h4><p>Cortes clásicos con texturas y siluetas contemporáneas. Cada pieza es una declaración.</p></div>
-                </li>
-                <li data-reveal="up" style="--i:1">
-                    <span class="num">02</span>
-                    <div><h4>Orgullosamente mexicana</h4><p>Conceptualizamos y diseñamos en México, apostando por el talento local y una calidad que trasciende fronteras.</p></div>
-                </li>
-                <li data-reveal="up" style="--i:2">
-                    <span class="num">03</span>
-                    <div><h4>Tu estilo, tu firma</h4><p>Combina, crea y comparte. La comunidad Eros se construye con cada outfit que diseñas.</p></div>
-                </li>
-            </ul>
+    </article>
+    <article class="panel panel--ink" data-panel>
+        <p class="panel__grito" aria-hidden="true">México</p>
+        <div class="panel__foto"><img src="/img/garments/Wine Attribute.png" alt="Prenda Wine Attribute" loading="lazy"></div>
+        <div class="panel__info">
+            <span class="panel__num">02</span>
+            <h3>Orgullosamente mexicana</h3>
+            <p>Conceptualizamos y diseñamos en México, apostando por el talento local y una calidad que cruza fronteras.</p>
+            <a href="{{#if whatsappUrl}}{{whatsappUrl}}{{else}}/shop{{/if}}" class="btn btn-sm btn-light" {{#if whatsappUrl}}target="_blank" rel="noopener"{{/if}}>Escríbenos</a>
         </div>
-    </div>
+    </article>
+    <article class="panel panel--rose" data-panel>
+        <p class="panel__grito" aria-hidden="true">Tú</p>
+        <div class="panel__foto"><img src="/img/garments/Lotus Sacred.png" alt="Prenda Lotus Sacred" loading="lazy"></div>
+        <div class="panel__info">
+            <span class="panel__num">03</span>
+            <h3>Tu estilo, tu firma</h3>
+            <p>Combina, crea y comparte. La comunidad Eros se construye con cada outfit que diseñas.</p>
+            <a href="/tester" class="btn btn-sm">Ir al probador</a>
+        </div>
+    </article>
 </section>
 
 {{!-- OUTFITS POPULARES --}}
@@ -122,7 +108,7 @@
     <div class="wrap" style="position:relative;z-index:2;">
         <div class="section-head">
             <div data-reveal="up">
-                <span class="eyebrow">Hall of fame</span>
+                <span class="eyebrow">Los más queridos</span>
                 <h2 class="title">Outfits <em>más</em><br>amados</h2>
             </div>
             {{#if stats}}
@@ -226,11 +212,11 @@
     <div class="wrap">
         <div class="newsletter" data-reveal="zoom">
             <div>
-                <span class="eyebrow" style="color: var(--rose-300);">Newsletter</span>
-                <h2 class="title" style="color:#fff;font-size:clamp(2rem,6vw,3.2rem)">Sé el primero<br>en saberlo</h2>
+                <span class="eyebrow" style="color: var(--rose-300);">Boletín</span>
+                <h2 class="title" >Sé el primero<br>en saberlo</h2>
             </div>
             <div>
-                <p class="text-soft mb-2" style="color:rgba(255,255,255,.75)">Lanzamientos, colaboraciones y drops exclusivos directo a tu bandeja de entrada.</p>
+                <p class="text-soft mb-2" >Lanzamientos, colaboraciones y drops exclusivos directo a tu bandeja de entrada.</p>
                 <form id="newsletter-form" class="newsletter-form" novalidate>
                     <input type="email" placeholder="tu@correo.com" aria-label="Correo electrónico" required>
                     <button class="btn btn-rose" type="submit">Suscribirme</button>
