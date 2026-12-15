@@ -1,5 +1,4 @@
 <nav class="tabbar" aria-label="Navegación móvil">
-    <span class="tab-indicator" aria-hidden="true"></span>
     <a href="/" class="{{#if (eq currentPath '/')}}active{{/if}}">{{{icon 'home'}}}<span>Inicio</span></a>
     <a href="/shop" class="{{#if (startsWith currentPath '/shop')}}active{{/if}}{{#if (startsWith currentPath '/product')}}active{{/if}}">{{{icon 'hanger'}}}<span>Catálogo</span></a>
     <a href="/tester" class="{{#if (startsWith currentPath '/tester')}}active{{/if}}">{{{icon 'layers'}}}<span>Probador</span></a>
